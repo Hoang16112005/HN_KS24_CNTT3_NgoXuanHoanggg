@@ -115,3 +115,10 @@ from guests as g join bookings as b
 on g.guest_id = b.guest_id 
 group by g.guest_name
 having count(b.check_in) >= 2;
+
+-- Tìm loại phòng có số lượt đặt phòng nhiều nhất
+select r.room_type, count(b.booking_id) as Booking_time
+from rooms as r join bookings as b
+on r.room_id = b.room_id
+group by room_type
+limit 1;
